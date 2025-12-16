@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panneau Lumineux LED</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="inputOverlay" class="overlay" style="display: none;">
+        <div class="input-container">
+            <h1 class="led-text" style="--color: #ff33cc;">VOTRE TEXTE</h1>
+            <input type="text" id="topTextInput" placeholder="Texte de la ligne du haut" value="BIENVENUE">
+            <input type="text" id="middleTextInput" placeholder="Texte clignotant (milieu)" value="OUVERT 24/7">
+            <input type="text" id="bottomTextInput" placeholder="Texte de la ligne du bas" value="PROMOTION !">
+            <p class="led-text validate-text" style="--color: #00ff00;">PRESS ENTER TO VALIDATE</p>
+        </div>
+    </div>
+
+    <div id="ledPanel" class="full-screen-panel">
+        <div id="topText" class="led-text">BIENVENUE</div> 
+        <div id="middleText" class="led-text">OUVERT 24/7</div>
+        <div id="bottomText" class="led-text">PROMOTION !</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

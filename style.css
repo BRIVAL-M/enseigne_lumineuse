@@ -1,0 +1,171 @@
+/* Variables pour un effet LED */
+:root {
+    --led-bg-color: #000000;
+    --dot-color: rgba(255, 255, 255, 0.1);
+    --dot-size: 1px;
+    --dot-spacing: 5px;
+    --led-glow-strength: 0 0 8px, 0 0 15px; /* Lumière plus forte */
+    
+    /* NOUVELLES COULEURS VIVES type panneau LED */
+    --top-color-start: #ff00ff; /* Magenta vif */
+    --top-color-end: #00ffff;   /* Cyan vif */
+
+    --middle-color-start: #00ff00; /* Vert vif */
+    --middle-color-end: #ffff00;   /* Jaune vif */
+
+    --bottom-color-start: #ff0000; /* Rouge vif */
+    --bottom-color-end: #ff9900;   /* Orange vif */
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--led-bg-color);
+    font-family: monospace;
+}
+
+/* Effet de matrice de points en arrière-plan */
+.full-screen-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: 
+        repeating-linear-gradient(to right, var(--dot-color), var(--dot-color) var(--dot-size), transparent var(--dot-size), transparent var(--dot-spacing)),
+        repeating-linear-gradient(to bottom, var(--dot-color), var(--dot-color) var(--dot-size), transparent var(--dot-size), transparent var(--dot-spacing))
+        var(--led-bg-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around; /* Espace équitable entre les 3 lignes */
+    align-items: center;
+    text-align: center;
+    user-select: none;
+    cursor: default;
+}
+
+/* Style de base du texte LED */
+.led-text {
+    font-weight: bold;
+    line-height: 1.2;
+    padding: 10px;
+    white-space: nowrap;
+    text-shadow: var(--led-glow-strength) var(--color, white);
+    transition: color 0.5s; /* Transition pour le changement de couleur */
+}
+
+/* Ligne du HAUT: Clignotement doux + Changement de couleur simple */
+#topText {
+    font-size: 8vw;
+    --color: var(--top-color-start);
+    animation: 
+        slow-blink 4s infinite alternate,
+        top-color-change 5s infinite alternate; /* Nouvelle animation de couleur */
+         letter-spacing: 7px;
+}
+
+/* Ligne du MILIEU: Clignotement plus rapide + Changement de couleur dynamique */
+#middleText {
+    font-size: 10vw;
+    --color: var(--middle-color-start);
+    animation: 
+        fast-blink 1s infinite step-end,
+        middle-color-cycle 6s infinite alternate; /* Nouvelle animation de couleur plus complexe */
+}
+
+/* Ligne du BAS: Pulsation / Zoom et changement de couleur */
+#bottomText {
+    font-size: 7vw;
+    --color: var(--bottom-color-start);
+    animation: 
+        pulse-color 3s infinite alternate;
+        letter-spacing: 7px;
+}
+
+
+/* --- DEFINITION DES KEYFRAMES --- */
+
+/* Animation 1: Clignotement lent */
+@keyframes slow-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Animation 2: Clignotement rapide */
+@keyframes fast-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.1; }
+}
+
+/* NOUVELLE Animation: Changement de couleur pour le TOP */
+@keyframes top-color-change {
+    0% { --color: var(--top-color-start); }
+    100% { --color: var(--top-color-end); }
+}
+
+/* NOUVELLE Animation: Changement de couleur plus complexe pour le MIDDLE */
+@keyframes middle-color-cycle {
+    0% { --color: var(--middle-color-start); }
+    25% { --color: #00ffee; } /* Cyan-vert */
+    50% { --color: var(--middle-color-end); }
+    75% { --color: #eeff00; } /* Jaune-vert */
+    100% { --color: var(--middle-color-start); }
+}
+
+/* Animation 4: Pulsation et changement de couleur (pour le bas) */
+@keyframes pulse-color {
+    0% { --color: var(--bottom-color-start); transform: scale(1.0); }
+    50% { --color: var(--bottom-color-end); transform: scale(1.05); } 
+    100% { --color: var(--bottom-color-start); transform: scale(1.0); }
+}
+
+
+/* --- OVERLAY ET CENTRAGE (Correction) --- */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.95);
+    z-index: 1000;
+    /* Centrage parfait du contenu */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.input-container {
+    padding: 30px;
+    text-align: center;
+    width: 80%;
+    max-width: 600px;
+    /* Assure que l'input-container ne déborde pas */
+    box-sizing: border-box; 
+    border: 3px solid rgba(255, 255, 255, 0.5); /* Bordure légère */
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.7); /* Lueur verte */
+    background-color: rgba(0, 0, 0, 0.8);
+    border-radius: 10px;
+}
+
+.input-container input[type="text"] {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin: 20px 0;
+    font-size: 1.5rem;
+    background-color: #222;
+    color: var(--middle-color-start); /* Utilise une couleur vive du panneau */
+    border: 2px solid var(--middle-color-start);
+    box-shadow: 0 0 10px var(--middle-color-start);
+    text-align: center;
+    box-sizing: border-box;
+    border-radius: 5px;
+}
+
+.validate-text {
+    font-size: 2vw;
+    --color: var(--top-color-start); /* Couleur vive pour valider */
+    animation: fast-blink 0.8s infinite step-end; /* Fait clignoter le texte "PRESS ENTER" */
+}
